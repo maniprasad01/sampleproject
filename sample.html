@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Personal Notes App</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- PASSWORD CREATE -->
+    <div id="createPassPage" class="center-card">
+        <h2>Create Password</h2>
+        <input type="password" id="newPass" placeholder="Create Password">
+        <button onclick="createPassword()">Save Password</button>
+    </div>
+
+    <!-- LOGIN PAGE -->
+    <div id="loginPage" class="center-card hidden">
+        <h2>Login</h2>
+        <input type="password" id="loginPass" placeholder="Enter Password">
+        <button onclick="login()">Login</button>
+    </div>
+
+    <!-- MAIN APP -->
+    <div id="appPage" class="hidden">
+
+        <div class="top-bar">
+            <h2>My Notes</h2>
+            <button onclick="logout()">Logout</button>
+        </div>
+
+        <div class="tabs">
+            <button onclick="showSection('diary')">Diary</button>
+            <button onclick="showSection('notes')">Notes</button>
+            <button onclick="showSection('list')">Checklist</button>
+            <button onclick="showSection('essay')">Essay</button>
+            <button onclick="showSection('archive')">Archive</button>
+        </div>
+
+        <!-- Diary -->
+        <div id="diary" class="section">
+            <textarea id="diaryInput" placeholder="Write your diary..."></textarea>
+            <button onclick="saveContent('diaryInput','diary')">Save</button>
+        </div>
+
+        <!-- Notes -->
+        <div id="notes" class="section hidden">
+            <textarea id="notesInput" placeholder="Write personal notes..."></textarea>
+            <button onclick="saveContent('notesInput','notes')">Save</button>
+        </div>
+
+        <!-- Checklist -->
+        <div id="list" class="section hidden">
+            <input type="text" id="listInput" placeholder="Add checklist item">
+            <button onclick="addChecklist()">Add</button>
+            <ul id="checklistContainer"></ul>
+        </div>
+
+        <!-- Essay -->
+        <div id="essay" class="section hidden">
+            <textarea id="essayInput" placeholder="Write your essay..."></textarea>
+            <button onclick="saveContent('essayInput','essay')">Save</button>
+        </div>
+
+        <!-- Archive -->
+        <div id="archive" class="section hidden">
+            <h3>Archived Items</h3>
+            <div id="archiveContainer"></div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
